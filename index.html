@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Under Maintenance – Welmica Laminates</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --dark:    #1A1A1A;
+      --gold:    #BB7558;
+      --gold-lt: #BB7558;
+      --cream:   #FAF8F4;
+      --mid:     #6B6560;
+      --line:    rgba(184,150,46,0.25);
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--cream);
+      font-family: 'Poppins', sans-serif;
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ── TEXTURE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent 60px,
+          rgba(184,150,46,0.03) 60px,
+          rgba(184,150,46,0.03) 61px
+        ),
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 60px,
+          rgba(184,150,46,0.03) 60px,
+          rgba(184,150,46,0.03) 61px
+        );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── GOLD CORNER ACCENTS ── */
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0; left: 0;
+      width: 220px; height: 220px;
+      background: linear-gradient(135deg, rgba(184,150,46,0.12) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .corner-br {
+      position: fixed;
+      bottom: 0; right: 0;
+      width: 220px; height: 220px;
+      background: linear-gradient(315deg, rgba(184,150,46,0.12) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── LAYOUT ── */
+    .page {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 24px 80px;
+    }
+
+    /* ── LOGO AREA ── */
+    .logo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 44px;
+      animation: fadeDown 0.8s ease both;
+    }
+
+    /* SVG logo image — swap src to your actual logo file */
+    .logo-img {
+      height: 64px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    /* Fallback text logo (shown if no image) */
+    .logo-text {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(28px, 5vw, 42px);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--dark);
+      line-height: 1;
+    }
+
+    .logo-tagline {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ── GOLD DIVIDER ── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      max-width: 420px;
+      margin-bottom: 48px;
+      animation: fadeDown 0.9s ease both;
+    }
+    .divider span { flex: 1; height: 1px; background: var(--line); }
+    .divider-diamond {
+      width: 7px; height: 7px;
+      background: var(--gold);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    /* ── ICON ── */
+    .icon-ring {
+      width: 88px; height: 88px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 36px;
+      animation: fadeUp 0.8s 0.2s ease both;
+      position: relative;
+    }
+    .icon-ring::before {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+    }
+    .icon-ring svg {
+      width: 36px; height: 36px;
+      stroke: var(--gold);
+    }
+    .spin-ring {
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1px dashed var(--gold-lt);
+      animation: spin 12s linear infinite;
+      opacity: 0.5;
+    }
+
+    /* ── HEADING ── */
+    .heading {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(26px, 5.5vw, 44px);
+      font-weight: 700;
+      line-height: 1.2;
+      text-align: center;
+      color: var(--dark);
+      margin-bottom: 16px;
+      animation: fadeUp 0.8s 0.3s ease both;
+      letter-spacing: -0.01em;
+    }
+    .heading em {
+      font-style: normal;
+      color: var(--gold);
+    }
+
+    /* ── SUBTEXT ── */
+    .subtext {
+      font-size: clamp(13px, 1.8vw, 14.5px);
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--mid);
+      text-align: center;
+      max-width: 440px;
+      margin-bottom: 48px;
+      animation: fadeUp 0.8s 0.4s ease both;
+    }
+
+    /* ── PROGRESS BAR ── */
+    .progress-wrap {
+      width: 100%;
+      max-width: 360px;
+      margin-bottom: 52px;
+      animation: fadeUp 0.8s 0.5s ease both;
+    }
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-bottom: 10px;
+    }
+    .progress-track {
+      width: 100%;
+      height: 2px;
+      background: var(--line);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-lt));
+      border-radius: 2px;
+      animation: fillBar 2.5s 1s ease forwards;
+    }
+    .progress-pct {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      color: var(--gold);
+      text-align: right;
+      margin-top: 8px;
+    }
+
+    /* ── CONTACT STRIP ── */
+    .contact-strip {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      animation: fadeUp 0.8s 0.65s ease both;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      color: var(--mid);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .contact-item:hover { color: var(--gold); }
+    .contact-item svg {
+      width: 14px; height: 14px;
+      stroke: var(--gold);
+      flex-shrink: 0;
+    }
+    .dot-sep { width: 4px; height: 4px; background: var(--gold); border-radius: 50%; opacity: 0.4; }
+
+    /* ── FOOTER ── */
+    .footer-line {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0.55;
+    }
+    .footer-text {
+      position: fixed;
+      bottom: 14px; left: 50%; transform: translateX(-50%);
+      font-size: 9.5px;
+      font-weight: 400;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--mid);
+      white-space: nowrap;
+      opacity: 0.5;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fillBar {
+      to { width: 72%; }
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 480px) {
+      .contact-strip { flex-direction: column; gap: 12px; }
+      .dot-sep { display: none; }
+      .heading { font-size: 26px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; }
+      .progress-fill { width: 72%; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="corner-br"></div>
+
+  <div class="page">
+
+    <!-- Logo: replace the <div class="logo-text"> with <img class="logo-img" src="your-logo.svg" alt="Welmica"> when ready -->
+    <div class="logo-wrap">
+        <img src="/welmica_white_dark.svg" alt="">
+      <!-- <div class="logo-text">Welmica</div> -->
+      <!-- <div class="logo-tagline">Laminates &nbsp;·&nbsp; The Lifetime Partner For Your Space</div> -->
+    </div>
+
+    <!-- Divider -->
+    <div class="divider">
+      <span></span>
+      <div class="divider-diamond"></div>
+      <span></span>
+    </div>
+
+    <!-- Icon -->
+    <div class="icon-ring">
+      <div class="spin-ring"></div>
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+    </div>
+
+    <!-- Heading -->
+    <h1 class="heading">
+      We're <em>Upgrading</em><br>Our Experience
+    </h1>
+
+    <!-- Subtext -->
+    <p class="subtext">
+      Our website is currently undergoing scheduled maintenance to bring you an elevated experience. We'll be back shortly — thank you for your patience.
+    </p>
+
+    <!-- Progress -->
+    <div class="progress-wrap">
+      <div class="progress-labels">
+        <span>Work in Progress</span>
+        <span>Almost There</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill"></div>
+      </div>
+      <div class="progress-pct" id="pct">0%</div>
+    </div>
+
+    <!-- Contact -->
+    <div class="contact-strip">
+      <a href="mailto:Info@Welmicalaminate.Com" class="contact-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="4" width="20" height="16" rx="2"/>
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+        </svg>
+        Info@Welmicalaminate.Com
+      </a>
+      <div class="dot-sep"></div>
+      <a href="tel:+919512360022" class="contact-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18C1.6 2.11 2.46 1 3.56 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.54a16 16 0 0 0 5.55 5.55l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        +91 95123 60022
+      </a>
+      <div class="dot-sep"></div>
+      <a href="tel:+919512360016" class="contact-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18C1.6 2.11 2.46 1 3.56 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.54a16 16 0 0 0 5.55 5.55l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        +91 95123 60016
+      </a>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer-line"></div>
+  <div class="footer-text">© 2025 Welmica Laminates Pvt. Ltd.</div>
+
+  <script>
+    const pctEl = document.getElementById('pct');
+    const target = 72;
+    const duration = 2500;
+    const delay = 1000;
+    let start = null;
+    function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+    setTimeout(() => {
+      function step(ts) {
+        if (!start) start = ts;
+        const p = Math.min((ts - start) / duration, 1);
+        pctEl.textContent = Math.round(easeOut(p) * target) + '%';
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }, delay);
+  </script>
+
+</body>
+</html>
